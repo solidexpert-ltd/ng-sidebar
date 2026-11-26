@@ -116,8 +116,8 @@ export class DemoComponent {
   private _trapFocus: boolean = true;
   private _autoFocus: boolean = true;
   private _keyClose: boolean = false;
-  private _autoCollapseHeight: number = null;
-  private _autoCollapseWidth: number = null;
+  private _autoCollapseHeight: number | null = null;
+  private _autoCollapseWidth: number | null = null;
 
   private _MODES: Array<string> = ['over', 'push', 'slide'];
   private _POSITIONS: Array<string> = ['left', 'right', 'top', 'bottom'];

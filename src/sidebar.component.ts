@@ -98,13 +98,13 @@ export class Sidebar implements AfterContentInit, OnInit, OnChanges, OnDestroy {
   @Input() position: 'start' | 'end' | 'left' | 'right' | 'top' | 'bottom' = 'start';
   @Input() animate: boolean = true;
 
-  @Input() autoCollapseHeight: number;
-  @Input() autoCollapseWidth: number;
+  @Input() autoCollapseHeight!: number;
+  @Input() autoCollapseWidth!: number;
   @Input() autoCollapseOnInit: boolean = true;
 
-  @Input() sidebarClass: string;
+  @Input() sidebarClass!: string;
 
-  @Input() ariaLabel: string;
+  @Input() ariaLabel!: string;
   @Input() trapFocus: boolean = false;
   @Input() autoFocus: boolean = true;
 
@@ -128,20 +128,20 @@ export class Sidebar implements AfterContentInit, OnInit, OnChanges, OnDestroy {
   @Output() _onRerender: EventEmitter<null> = new EventEmitter<null>();
 
   /** @internal */
-  @ViewChild('sidebar', {static: false}) _elSidebar: ElementRef;
+  @ViewChild('sidebar', {static: false}) _elSidebar!: ElementRef<HTMLElement>;
 
   private _focusableElementsString: string = 'a[href], area[href], input:not([disabled]), select:not([disabled]),' +
     'textarea:not([disabled]), button:not([disabled]), iframe, object, embed, [tabindex], [contenteditable]';
-  private _focusableElements: Array<HTMLElement>;
-  private _focusedBeforeOpen: HTMLElement;
+  private _focusableElements: Array<HTMLElement> = [];
+  private _focusedBeforeOpen: HTMLElement | null = null;
 
   private _tabIndexAttr: string = '__tabindex__';
   private _tabIndexIndicatorAttr: string = '__ngsidebar-tabindex__';
 
-  private _wasCollapsed: boolean;
+  private _wasCollapsed: boolean = false;
 
   // Delay initial animation (issues #59, #112)
-  private _shouldAnimate: boolean;
+  private _shouldAnimate: boolean = false;
 
   private _clickEvent: string = 'click';
   private _onClickOutsideAttached: boolean = false;
@@ -426,7 +426,8 @@ export class Sidebar implements AfterContentInit, OnInit, OnChanges, OnDestroy {
    * Loops focus back to the start of the sidebar if set to do so.
    */
   private _onFocusTrap(e: FocusEvent): void {
-    if (this._shouldTrapFocus && !this._elSidebar.nativeElement.contains(e.target)) {
+    const target = e.target;
+    if (this._shouldTrapFocus && (!(target instanceof Node) || !this._elSidebar.nativeElement.contains(target))) {
       this._focusFirstItem();
     }
   }
@@ -540,10 +541,12 @@ export class Sidebar implements AfterContentInit, OnInit, OnChanges, OnDestroy {
    * Handles `click` events on anything while the sidebar is open for the closeOnClickOutside option.
    * Programatically closes the sidebar if a click occurs outside the sidebar.
    *
-   * @param e {MouseEvent} Mouse click event.
+   * @param e {Event} Click or touch event.
    */
-  private _onClickOutside(e: MouseEvent): void {
-    if (this._onClickOutsideAttached && this._elSidebar && !this._elSidebar.nativeElement.contains(e.target)) {
+  private _onClickOutside(e: Event): void {
+    const target = e.target;
+    if (this._onClickOutsideAttached && this._elSidebar &&
+        (!(target instanceof Node) || !this._elSidebar.nativeElement.contains(target))) {
       this.close();
     }
   }
@@ -695,7 +698,7 @@ export class Sidebar implements AfterContentInit, OnInit, OnChanges, OnDestroy {
    * @return {boolean} Sidebar is docked.
    */
   get _isDocked(): boolean {
-    return this.dock && this.dockedSize && !this.opened;
+    return this.dock && !!this.dockedSize && !this.opened;
   }
 
   /**
