@@ -1,3 +1,9 @@
+<!-- solidexpert-ecosystem-start -->
+[![npm version](https://img.shields.io/npm/v/%40solidexpert%2Fng-sidebar?color=cb3837&label=npm)](https://www.npmjs.com/package/@solidexpert/ng-sidebar) [![Docs](https://img.shields.io/badge/docs-docs.solid.expert-3f78e0)](https://docs.solid.expert/library/ng-sidebar) [![Maintained by Solidexpert](https://img.shields.io/badge/maintained%20by-solid.expert-1f2937)](https://solid.expert)
+
+> **Documentation:** [https://docs.solid.expert/library/ng-sidebar](https://docs.solid.expert/library/ng-sidebar) · **npm:** [`@solidexpert/ng-sidebar`](https://www.npmjs.com/package/@solidexpert/ng-sidebar) · **GitHub:** [solidexpert-ltd/ng-sidebar](https://github.com/solidexpert-ltd/ng-sidebar) · **Website:** [solid.expert](https://solid.expert)
+<!-- solidexpert-ecosystem-end -->
+
 An Angular sidebar component.
 
 ## Versions

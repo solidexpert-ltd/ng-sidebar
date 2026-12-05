@@ -1,12 +1,12 @@
 {
   "name": "@solidexpert/ng-sidebar",
   "version": "21.0.0",
-  "description": "Angular sidebar component.",
+  "description": "Flexible Angular 22 sidebar component supporting multiple positions, push/over modes, and smooth animations.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/solidexpert-ltd/ng-sidebar.git"
+    "url": "git+https://github.com/solidexpert-ltd/ng-sidebar.git"
   },
-  "homepage": "https://solid.expert",
+  "homepage": "https://docs.solid.expert/library/ng-sidebar",
   "bugs": {
     "url": "https://github.com/solidexpert-ltd/ng-sidebar/issues"
   },
